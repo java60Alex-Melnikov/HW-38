@@ -36,12 +36,17 @@ def callTool(toolData: dict) -> str:
         res = method(**arguments)
     return res    
 def processLLM(text: str) -> dict:
+    print(f"[DEBUG] Raw LLM Response: {text}")
     res: dict = {"role":"assistant", "content":text}
     toolData: dict | None = extractJSON(text)
     if toolData:
+        print(f"[DEBUG] Extracted Tool Data: {toolData}")
         toolRes = callTool(toolData)
         if toolRes:
+            print(f"[DEBUG] Tool Result: {toolRes}")
             res = {"role":"tool", "content": json.dumps({"result":toolRes})}
+    else:
+        print("[DEBUG] No tool data extracted.")
     return res        
              
 def main():
